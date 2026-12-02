@@ -1,4 +1,4 @@
-# ghostknow 穿梭 patches for Morphe
+# 穿梭 patches for Morphe
 
 Unofficial patch bundle for the **穿梭** (`com.fobwifi.normal`) Android VPN app, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe or with 穿梭.
