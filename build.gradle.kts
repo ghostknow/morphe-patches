@@ -37,11 +37,23 @@ tasks {
         dependsOn(jar)
 
         doFirst {
+            val allJars = (sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath).files
             println("=== generatePatchesList classpath ===")
-            (sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath).files.forEach {
-                println("  ${it.name}")
-            }
+            allJars.forEach { println("  ${it.name}") }
             println("=====================================")
+            // Inspect morphe-patcher JAR contents for PatchListGenerator
+            allJars.filter { it.name.contains("morphe-patcher") || it.name.contains("morphe-patches") }.forEach { jar ->
+                println("=== Contents of ${jar.name} matching 'PatchList' or 'morphe/util' ===")
+                try {
+                    java.util.zip.ZipFile(jar).use { zip ->
+                        zip.entries().asSequence()
+                            .filter { it.name.contains("PatchList") || it.name.startsWith("app/morphe/util") }
+                            .forEach { println("  ${it.name}") }
+                    }
+                } catch (e: Exception) {
+                    println("  ERROR reading jar: ${e.message}")
+                }
+            }
         }
 
         classpath = sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath
