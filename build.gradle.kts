@@ -29,7 +29,11 @@ tasks {
         // The generator reads build/libs/patches-<version>.mpp produced by jar.
         dependsOn(jar)
 
-        classpath = sourceSets["main"].runtimeClasspath
+        // compileClasspath includes compileOnly dependencies (like morphe-patcher added by
+        // the app.morphe.patches plugin), making app.morphe.util.PatchListGeneratorKt accessible.
+        classpath = sourceSets["main"].runtimeClasspath +
+                    sourceSets["main"].compileClasspath +
+                    patchListGeneratorClasspath
         mainClass.set("app.morphe.util.PatchListGeneratorKt")
         args(project.version.toString())
     }
