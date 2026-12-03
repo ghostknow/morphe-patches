@@ -19,7 +19,7 @@ dependencies {
     patchListGeneratorClasspath(libs.gson)
     // morphe-patcher is compileOnly so it's not on runtimeClasspath;
     // add it here so JavaExec can find util.PatchListGeneratorKt
-    patchListGeneratorClasspath(libs.morphePatcher)
+    patchListGeneratorClasspath(libs.morphe.patcher)
 }
 
 tasks {
