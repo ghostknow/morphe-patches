@@ -38,13 +38,13 @@ tasks {
 
         doFirst {
             println("=== generatePatchesList classpath ===")
-            (sourceSets["main"].runtimeClasspath + morphePluginJars + patchListGeneratorClasspath).files.forEach {
+            (sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath).files.forEach {
                 println("  ${it.name}")
             }
             println("=====================================")
         }
 
-        classpath = sourceSets["main"].runtimeClasspath + morphePluginJars + patchListGeneratorClasspath
+        classpath = sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath
         mainClass.set("app.morphe.util.PatchListGeneratorKt")
         args(project.version.toString())
     }
