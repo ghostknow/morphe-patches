@@ -25,11 +25,19 @@ tasks {
     register("debugPatcher") {
         doLast {
             val rt = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-            rt.files.filter { it.name.contains("morphe") }.forEach { jar ->
-                println("JAR: ${jar.name}  size=${jar.length()}")
-                exec {
-                    commandLine("sh", "-c", "unzip -l '${jar.absolutePath}' | grep -E 'util/|PatchList' || echo '  (no util/ or PatchList entries found)'")
-                }
+            val patcherJar = rt.files.firstOrNull { it.name.contains("morphe-patcher") }
+            if (patcherJar == null) {
+                println("morphe-patcher JAR NOT FOUND on classpath!")
+                return@doLast
+            }
+            println("Patcher JAR: ${patcherJar.name}  size=${patcherJar.length()}")
+            val entries = project.zipTree(patcherJar).matching {
+                include("**/*PatchList*", "**/util/**")
+            }
+            if (entries.isEmpty) {
+                println("  NO util/ or PatchList entries in JAR")
+            } else {
+                entries.files.forEach { println("  found: ${it.name}") }
             }
         }
     }
