@@ -36,6 +36,14 @@ tasks {
         // The generator reads build/libs/patches-<version>.mpp produced by jar.
         dependsOn(jar)
 
+        doFirst {
+            println("=== generatePatchesList classpath ===")
+            (sourceSets["main"].runtimeClasspath + morphePluginJars + patchListGeneratorClasspath).files.forEach {
+                println("  ${it.name}")
+            }
+            println("=====================================")
+        }
+
         classpath = sourceSets["main"].runtimeClasspath + morphePluginJars + patchListGeneratorClasspath
         mainClass.set("app.morphe.util.PatchListGeneratorKt")
         args(project.version.toString())
