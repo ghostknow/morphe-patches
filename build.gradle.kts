@@ -21,6 +21,11 @@ dependencies {
     patchListGeneratorClasspath(libs.gson)
 }
 
+// The build-script classpath holds the app.morphe.patches plugin JAR, which is where
+// app.morphe.util.PatchListGeneratorKt lives. JavaExec spawns a new JVM without the
+// Gradle build-script classpath, so we capture it here and pass it explicitly.
+val pluginJars = files(buildscript.configurations.getByName("classpath").files)
+
 tasks {
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
@@ -29,11 +34,7 @@ tasks {
         // The generator reads build/libs/patches-<version>.mpp produced by jar.
         dependsOn(jar)
 
-        // compileClasspath includes compileOnly dependencies (like morphe-patcher added by
-        // the app.morphe.patches plugin), making app.morphe.util.PatchListGeneratorKt accessible.
-        classpath = sourceSets["main"].runtimeClasspath +
-                    sourceSets["main"].compileClasspath +
-                    patchListGeneratorClasspath
+        classpath = sourceSets["main"].runtimeClasspath + pluginJars + patchListGeneratorClasspath
         mainClass.set("app.morphe.util.PatchListGeneratorKt")
         args(project.version.toString())
     }
