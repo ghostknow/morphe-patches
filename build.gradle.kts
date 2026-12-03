@@ -19,9 +19,6 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 dependencies {
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
-    // morphe-patcher is added compileOnly by the plugin; add it here so the
-    // generatePatchesList JavaExec task can find util.PatchListGeneratorKt at runtime.
-    patchListGeneratorClasspath("app.morphe:morphe-patcher:2.3.0")
 }
 
 tasks {
@@ -30,7 +27,12 @@ tasks {
 
         dependsOn(build)
 
-        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
+        // Include both runtime and compile classpaths so that compileOnly
+        // dependencies added by the app.morphe.patches plugin (e.g. the JAR
+        // that provides util.PatchListGeneratorKt) are reachable at execution time.
+        classpath = sourceSets["main"].runtimeClasspath +
+                    sourceSets["main"].compileClasspath +
+                    patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
     }
 
