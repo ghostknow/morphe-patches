@@ -37,22 +37,19 @@ tasks {
         dependsOn(jar)
 
         doFirst {
+            // Inspect morphe JARs to find which one has PatchListGeneratorKt
             val allJars = (sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath).files
-            println("=== generatePatchesList classpath ===")
-            allJars.forEach { println("  ${it.name}") }
-            println("=====================================")
-            // Inspect morphe-patcher JAR contents for PatchListGenerator
-            allJars.filter { it.name.contains("morphe-patcher") || it.name.contains("morphe-patches") }.forEach { jar ->
-                println("=== Contents of ${jar.name} matching 'PatchList' or 'morphe/util' ===")
-                try {
-                    java.util.zip.ZipFile(jar).use { zip ->
-                        zip.entries().asSequence()
-                            .filter { it.name.contains("PatchList") || it.name.startsWith("app/morphe/util") }
-                            .forEach { println("  ${it.name}") }
+            allJars.filter { it.name.contains("morphe") }.forEach { jar ->
+                println("=== ${jar.name} ===")
+                val zip = java.util.zip.ZipFile(jar)
+                val e = zip.entries()
+                while (e.hasMoreElements()) {
+                    val entry = e.nextElement()
+                    if (entry.name.contains("PatchList") || entry.name.startsWith("app/morphe/util")) {
+                        println("  ${entry.name}")
                     }
-                } catch (e: Exception) {
-                    println("  ERROR reading jar: ${e.message}")
                 }
+                zip.close()
             }
         }
 
