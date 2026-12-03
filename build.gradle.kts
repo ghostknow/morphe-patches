@@ -21,41 +21,19 @@ dependencies {
     patchListGeneratorClasspath(libs.gson)
 }
 
-// The app.morphe.patches plugin JAR (loaded via settings.gradle.kts) contains
-// app.morphe.util.PatchListGeneratorKt.  JavaExec spawns a new JVM without the
-// Gradle build-script classpath, so we receive the JAR files from the settings
-// classpath that settings.gradle.kts exposed through rootProject extra properties.
-@Suppress("UNCHECKED_CAST")
-val morphePluginJars = rootProject.extensions.extraProperties["morphePluginJars"] as FileCollection
-
 tasks {
+    val patchesFile = jar.flatMap { it.archiveFile }
+
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
-        // jar, not build: build runs check/test which don't exist here yet.
-        // The generator reads build/libs/patches-<version>.mpp produced by jar.
-        dependsOn(jar)
+        dependsOn(build)
 
-        doFirst {
-            // Inspect morphe JARs to find which one has PatchListGeneratorKt
-            val allJars = (sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath).files
-            allJars.filter { it.name.contains("morphe") }.forEach { jar ->
-                println("=== ${jar.name} ===")
-                val zip = java.util.zip.ZipFile(jar)
-                val e = zip.entries()
-                while (e.hasMoreElements()) {
-                    val entry = e.nextElement()
-                    if (entry.name.contains("PatchList") || entry.name.startsWith("app/morphe/util")) {
-                        println("  ${entry.name}")
-                    }
-                }
-                zip.close()
-            }
-        }
-
-        classpath = sourceSets["main"].runtimeClasspath + sourceSets["main"].compileClasspath + morphePluginJars + patchListGeneratorClasspath
-        mainClass.set("app.morphe.util.PatchListGeneratorKt")
-        args(project.version.toString())
+        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
+        mainClass.set("util.PatchListGeneratorKt")
+        argumentProviders.add(CommandLineArgumentProvider {
+            listOf(patchesFile.get().asFile.absolutePath)
+        })
     }
 
     // Used by gradle-semantic-release-plugin.
