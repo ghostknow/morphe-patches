@@ -25,19 +25,8 @@ tasks {
     register("debugPatcher") {
         doLast {
             val rt = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-            rt.files.filter { it.name.contains("morphe-patcher") || it.name.contains("morphe-patches") }.forEach {
+            rt.files.filter { it.name.contains("morphe") }.forEach {
                 println("JAR: ${it.name}  size=${it.length()} path=${it.absolutePath}")
-                val zip = java.util.zip.ZipFile(it)
-                val e = zip.entries()
-                var count = 0
-                var hasPatchList = false
-                while (e.hasMoreElements()) { 
-                    count++
-                    val entry = e.nextElement()
-                    if (entry.name.contains("PatchList") || entry.name.startsWith("util/")) hasPatchList = true
-                }
-                zip.close()
-                println("  entries=$count, has util.PatchListGeneratorKt=$hasPatchList")
             }
         }
     }
