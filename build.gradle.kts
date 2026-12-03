@@ -25,8 +25,11 @@ tasks {
     register("debugPatcher") {
         doLast {
             val rt = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-            rt.files.filter { it.name.contains("morphe") }.forEach {
-                println("JAR: ${it.name}  size=${it.length()} path=${it.absolutePath}")
+            rt.files.filter { it.name.contains("morphe") }.forEach { jar ->
+                println("JAR: ${jar.name}  size=${jar.length()}")
+                exec {
+                    commandLine("sh", "-c", "unzip -l '${jar.absolutePath}' | grep -E 'util/|PatchList' || echo '  (no util/ or PatchList entries found)'")
+                }
             }
         }
     }
