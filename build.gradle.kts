@@ -19,29 +19,11 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 dependencies {
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
+    // Explicitly on runtimeClasspath so generatePatchesList JavaExec can load util.PatchListGeneratorKt
+    implementation(libs.morphe.patcher)
 }
 
 tasks {
-    register("debugPatcher") {
-        doLast {
-            val rt = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-            val patcherJar = rt.files.firstOrNull { it.name.contains("morphe-patcher") }
-            if (patcherJar == null) {
-                println("morphe-patcher JAR NOT FOUND on classpath!")
-                return@doLast
-            }
-            println("Patcher JAR: ${patcherJar.name}  size=${patcherJar.length()}")
-            val entries = project.zipTree(patcherJar).matching {
-                include("**/*PatchList*", "**/util/**")
-            }
-            if (entries.isEmpty) {
-                println("  NO util/ or PatchList entries in JAR")
-            } else {
-                entries.files.forEach { println("  found: ${it.name}") }
-            }
-        }
-    }
-
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
