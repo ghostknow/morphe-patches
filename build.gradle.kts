@@ -25,15 +25,13 @@ tasks {
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
-        dependsOn(build)
+        // jar, not build: build runs check/test which don't exist here yet.
+        // The generator reads build/libs/patches-<version>.mpp produced by jar.
+        dependsOn(jar)
 
-        // Include both runtime and compile classpaths so that compileOnly
-        // dependencies added by the app.morphe.patches plugin (e.g. the JAR
-        // that provides util.PatchListGeneratorKt) are reachable at execution time.
-        classpath = sourceSets["main"].runtimeClasspath +
-                    sourceSets["main"].compileClasspath +
-                    patchListGeneratorClasspath
-        mainClass.set("util.PatchListGeneratorKt")
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("app.morphe.util.PatchListGeneratorKt")
+        args(project.version.toString())
     }
 
     // Used by gradle-semantic-release-plugin.
