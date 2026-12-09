@@ -1,5 +1,6 @@
 package app.ghostknow.patches.mytvsuper_atv
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.ghostknow.patches.shared.Constants.COMPATIBILITY_MYTVSUPER_ATV
 
