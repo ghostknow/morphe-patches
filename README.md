@@ -21,7 +21,6 @@ Add this repo URL to Morphe Manager:
 
 <!-- PATCHES_START EXPANDED -->
 > **[v1.0.0](https://github.com/ghostknow/morphe-transocks-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
-
 <details open>
 <summary>📦 穿梭&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -33,12 +32,13 @@ Add this repo URL to Morphe Manager:
 | 4.4.6 |
 | :---: |
 
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙&nbsp;Options |
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Disable ads](#disable-ads) | Removes all client-side ads by reporting the account as VIP everywhere the app checks. | |
-| [Skip connect ad and claim reward](#skip-connect-ad-and-claim-reward) | Skips the post-connect interstitial ad and immediately triggers the free-hours reward. | |
+| [Disable ads](#disable-ads) | Removes all client-side ads by reporting the account as VIP everywhere the app checks. |  |
+| [Skip connect ad and claim reward](#skip-connect-ad-and-claim-reward) | Skips the post-connect interstitial ad and immediately triggers the free-hours reward. |  |
 
 </details>
+
 <!-- PATCHES_END -->
 
 ## 📝 Notes on these patches
