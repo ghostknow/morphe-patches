@@ -136,10 +136,16 @@ Add this repo URL to Morphe Manager:
 
 ```
 patches/src/main/kotlin/app/ghostknow/patches/
-  shared/Constants.kt                     Compatibility + app targets for com.fobwifi.normal
+  shared/Constants.kt                     Compatibility + app targets for all supported apps
   transocks/DisableAdsPatch.kt            forces isVip() to return true
   transocks/SkipConnectAdPatch.kt         replaces checkIsNeedShowConnectAd with DISMISSED stub
   transocks/Fingerprints.kt              fingerprints for the two patched methods
+  lihkg/PlusMembershipPatch.kt            reports account as LIHKG+ member everywhere
+  lihkg/Fingerprints.kt                   fingerprints for the patched methods
+  mytvsuper/DisableAdsPatch.kt            reports account as subscriber to disable ads (mobile)
+  mytvsuper/Fingerprints.kt               fingerprints for the patched methods
+  mytvsuper_atv/DisableAdsPatch.kt        reports account as subscriber to disable ads (Android TV)
+  mytvsuper_atv/Fingerprints.kt           fingerprints for the patched methods
 ```
 
 ## 📄 License
