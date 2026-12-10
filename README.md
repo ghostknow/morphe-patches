@@ -1,21 +1,35 @@
-# 穿梭 patches for Morphe
+# ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭** (`com.fobwifi.normal`) Android VPN app, built on the
-[Morphe](https://morphe.software) patcher. Not affiliated with Morphe or with 穿梭.
+Unofficial patch bundle for the **穿梭**, **LIHKG** and **myTV SUPER** (mobile & Android TV) Android apps, built on the
+[Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Two patches targeting the free-tier limitations of 穿梭 4.4.6:
+Five patches targeting the free-tier limitations of these apps:
 
-1. **Disable ads** — forces `AppPreferences.isVip()` to always return `true`, disabling every client-side ad gate.
-2. **Skip connect ad and claim reward** — replaces `checkIsNeedShowConnectAd` with a stub that fires `DISMISSED` immediately, skipping the post-connect interstitial while still triggering `reportInviteAccelerationSuccess()` to credit the account with free hours.
+**穿梭** (`com.fobwifi.normal`):
+
+1. **Disable ads** — removes all client-side ads by reporting the account as VIP everywhere the app checks.
+2. **Skip connect ad and claim reward** — skips the post-connect interstitial ad and immediately triggers the free-hours reward.
+
+**LIHKG** (`com.lihkg.app`):
+
+3. **Always plus member** — reports the signed-in account as an LIHKG+ member everywhere the app checks.
+
+**myTV SUPER** (`com.tvb.mytvsuper`, mobile):
+
+4. **Disable ads** — removes all client-side ads by reporting the account as a subscriber everywhere the app checks.
+
+**myTV SUPER (Android TV)** (`com.tvb.mytvsuper.atv`, formFactor TV):
+
+5. **Disable ads** — removes all client-side ads by reporting the account as a subscriber everywhere the app checks.
 
 ### How to use these patches
 
 Add this repo URL to Morphe Manager:
-`https://github.com/ghostknow/morphe-transocks-patches`
+`https://github.com/ghostknow/morphe-patches`
 
-<a href="https://morphe.software/add-source?github=ghostknow/morphe-transocks-patches&name=%E7%A9%BF%E6%A2%AD%20patches">
+<a href="https://morphe.software/add-source?github=ghostknow/morphe-patches&name=ghostknow%20Patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
