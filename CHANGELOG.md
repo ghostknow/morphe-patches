@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/ghostknow/morphe-mytvsuper-atv-patches/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* declare TV form factor for myTV SUPER (Android TV) compatibility ([2e8b4c6](https://github.com/ghostknow/morphe-mytvsuper-atv-patches/commit/2e8b4c621b08123dfdac0f7fa0855fee1a8f5e37))
+
 ## 1.0.0 (2026-12-09)
 
 ### ✨ New Features
