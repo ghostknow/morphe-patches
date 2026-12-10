@@ -3,6 +3,7 @@ package app.ghostknow.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.FormFactor
 
 object Constants {
     val COMPATIBILITY_MYTVSUPER_ATV = Compatibility(
@@ -25,5 +26,6 @@ object Constants {
                 minSdk = 24,
             ),
         ),
+        formFactor = FormFactor.TV,
     )
 }
