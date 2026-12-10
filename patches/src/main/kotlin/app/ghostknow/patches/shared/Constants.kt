@@ -30,4 +30,53 @@ object Constants {
             ),
         ),
     )
+
+    val COMPATIBILITY_LIHKG = Compatibility(
+        name = "LIHKG",
+        packageName = "com.lihkg.app",
+        // LIHKG ships as a split APK archive on APKMirror (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0xFF00A0,
+        signatures = setOf(
+            // CN=LIHKG, C=HK
+            "b0dfb049866ff1a6a018d74a7c2daa30560a86be0a16ae264a27e095c4724bf8",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the fingerprints below match
+            // by shape and by un-obfuscated model field names, so they usually survive
+            // app updates, but they are not verified against those versions.
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "19.1.4",
+                minSdk = 24,
+            ),
+        ),
+    )
+
+    val COMPATIBILITY_MYTVSUPER = Compatibility(
+        name = "myTV SUPER",
+        packageName = "com.tvb.mytvsuper",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0xE50914,
+        signatures = setOf(
+            // CN=TVB
+            "9b7bd6127019450538117789ba8f2cdacc9992e8fc77e53505c40569a78d6b45",
+        ),
+        targets = listOf(
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            AppTarget(
+                version = "8.3.1",
+                minSdk = 24,
+            ),
+        ),
+    )
 }
