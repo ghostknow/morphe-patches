@@ -34,7 +34,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.2.1](https://github.com/ghostknow/morphe-patches/releases/tag/v1.2.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 LIHKG&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -99,7 +99,7 @@ Add this repo URL to Morphe Manager:
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Disable ads](#disable-ads) | Removes all client-side ads by reporting the account as VIP everywhere the app checks. |  |
+| [Disable ads](#disable-ads) | Removes all client-side ads and VIP dialogs by reporting the account as VIP everywhere the app checks. |  |
 | [Skip connect ad and claim reward](#skip-connect-ad-and-claim-reward) | Skips the post-connect interstitial ad and immediately triggers the free-hours reward. |  |
 
 </details>

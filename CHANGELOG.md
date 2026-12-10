@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/ghostknow/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **transocks:** force VIP through AppCache and API model getters ([4fe2b1b](https://github.com/ghostknow/morphe-patches/commit/4fe2b1bc0a2e218e787c0d7d25859885774e9a23))
+
 ## [1.2.0](https://github.com/ghostknow/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-10)
 
 ### ✨ New Features
