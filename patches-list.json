@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "Always plus member",
@@ -112,7 +112,7 @@
     },
     {
       "name": "Disable ads",
-      "description": "Removes all client-side ads by reporting the account as VIP everywhere the app checks.",
+      "description": "Removes all client-side ads and VIP dialogs by reporting the account as VIP everywhere the app checks.",
       "default": true,
       "category": null,
       "compatiblePackages": [
