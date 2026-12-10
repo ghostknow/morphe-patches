@@ -1,3 +1,14 @@
+## [1.2.0](https://github.com/ghostknow/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-10)
+
+### ✨ New Features
+
+* Add myTV SUPER ATV disable-ads patch ([47529f4](https://github.com/ghostknow/morphe-patches/commit/47529f419cdee2cfaf587348779f241df5adfdff))
+
+### 🐛 Bug Fixes
+
+* add release workflow, PatchListGenerator, and fix compile error ([be28087](https://github.com/ghostknow/morphe-patches/commit/be280872d6f4bd67c232d0e2479b0d984979dbf5))
+* declare TV form factor for myTV SUPER (Android TV) compatibility ([f025af0](https://github.com/ghostknow/morphe-patches/commit/f025af0a917988a152f472fa1f5bc9a72cc2c948))
+
 ## [1.1.0](https://github.com/ghostknow/morphe-transocks-patches/compare/v1.0.0...v1.1.0) (2026-12-10)
 
 ### ✨ New Features
