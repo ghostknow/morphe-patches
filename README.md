@@ -38,7 +38,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.1](https://github.com/ghostknow/morphe-patches/releases/tag/v1.2.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
+> **[v1.3.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;6 patches total
 <details open>
 <summary>📦 LIHKG&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -91,6 +91,23 @@ Add this repo URL to Morphe Manager:
 </details>
 
 <details open>
+<summary>📦 OpenRice 開飯喇&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**Package name:** `com.openrice.android`
+
+**🎯 Supported versions:**
+
+| 7.22.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable ads](#disable-ads) | Removes all ads by disabling the full-screen and in-feed ad loaders. |  |
+
+</details>
+
+<details open>
 <summary>📦 穿梭&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
@@ -105,23 +122,6 @@ Add this repo URL to Morphe Manager:
 |----------|----------------|-----------|
 | [Disable ads](#disable-ads) | Removes all client-side ads and VIP dialogs by reporting the account as VIP everywhere the app checks. |  |
 | [Skip connect ad and claim reward](#skip-connect-ad-and-claim-reward) | Skips the post-connect interstitial ad and immediately triggers the free-hours reward. |  |
-
-</details>
-
-<details open>
-<summary>📦 OpenRice 開飯喇&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.openrice.android`
-
-**🎯 Supported versions:**
-
-| 7.22.1 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Disable ads](#disable-ads) | Removes all ads by disabling the full-screen and in-feed ad loaders. |  |
 
 </details>
 
