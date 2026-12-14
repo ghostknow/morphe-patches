@@ -1,4 +1,4 @@
-package app.ghostknow.patches.shared
+﻿package app.ghostknow.patches.shared
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
@@ -79,6 +79,34 @@ object Constants {
                 minSdk = 24,
             ),
         ),
+    )
+
+    val COMPATIBILITY_HIKINGTRAILHK = Compatibility(
+        name = "香港遠足路線",
+        packageName = "tsoiyatshing.hikingtrailhk",
+        // 香港遠足路線 ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x4CAF50,
+        signatures = setOf(
+            // CN=Tsui Yatsing, C=HK (placeholder - update after signing)
+            "0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the fingerprints below match
+            // by shape and by class/method name, so they usually survive minor updates,
+            // but they are not verified against those versions.
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "10.33",
+                minSdk = 24,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
     )
 
     val COMPATIBILITY_MYTVSUPER_ATV = Compatibility(
