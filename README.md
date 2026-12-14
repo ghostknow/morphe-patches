@@ -61,6 +61,23 @@ Add this repo URL to Morphe Manager:
 </details>
 
 <details open>
+<summary>📦 App Cloner Premium & Add-ons&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+**Package name:** `com.applisto.appcloner.premium`
+
+**🎯 Supported versions:**
+
+| 4.1.1 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | Skips the DexProtector certificate self-check so the app runs after Morphe re-signs it. |  |
+
+</details>
+
+<details open>
 <summary>📦 myTV SUPER&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
@@ -143,23 +160,6 @@ Add this repo URL to Morphe Manager:
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Paid version](#paid-version) | Unlocks the paid version by forcing the premium check to return true. Removes ads and unlocks premium features. |  |
-
-</details>
-
-<details open>
-<summary>📦 App Cloner Premium & Add-ons&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
-<br>
-
-**Package name:** `com.applisto.appcloner.premium`
-
-**🎯 Supported versions:**
-
-| 4.1.1 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
-|----------|----------------|-----------|
-| [Bypass signature check](#bypass-signature-check) | Skips the DexProtector certificate self-check so the app runs after Morphe re-signs it. |  |
 
 </details>
 
