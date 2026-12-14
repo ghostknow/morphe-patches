@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/ghostknow/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-14)
+
+### ✨ New Features
+
+* **appcloner:** add bypass-signature-check patch for App Cloner Premium & Add-ons (com.applisto.appcloner.premium) — skips the DexProtector certificate self-check so the app runs after Morphe re-signs it
+
 ## [1.4.0](https://github.com/ghostknow/morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-14)
 
 ### ✨ New Features
