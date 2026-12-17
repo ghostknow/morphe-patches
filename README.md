@@ -38,7 +38,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.5.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.6.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
 <details open>
 <summary>📦 LIHKG&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
