@@ -213,4 +213,31 @@ object Constants {
         ),
         formFactor = FormFactor.MOBILE,
     )
+
+    val COMPATIBILITY_VPNCATMASTER = Compatibility(
+        name = "VPN Cat Master",
+        packageName = "com.vpncat.master.safesecure",
+        // VPN Cat Master ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x22C55E,
+        signatures = setOf(
+            // Certificate of the .apks bundle used for development (bundletool re-sign).
+            "d624b564d47e3cc9ede0745977555756019e19ae20280ae60bd18e7fba234cab",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patched classes and
+            // method names are not obfuscated, so fingerprints should survive updates.
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "1.0",
+                minSdk = 24,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
 }

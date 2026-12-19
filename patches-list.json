@@ -260,6 +260,42 @@
       "options": []
     },
     {
+      "name": "Disable ads",
+      "description": "Forces the ad-free switch to true so no banner, interstitial, app-open or native ads load, regardless of remote config.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vpncat.master.safesecure",
+          "name": "VPN Cat Master",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#22C55E",
+          "signatures": [
+            "d624b564d47e3cc9ede0745977555756019e19ae20280ae60bd18e7fba234cab"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Paid version",
       "description": "Unlocks the paid version by forcing the premium check to return true. Removes ads and unlocks premium features.",
       "default": true,
@@ -337,6 +373,42 @@
       "options": []
     },
     {
+      "name": "Skip Google Play license check",
+      "description": "Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the \"not from Google Play\" error dialog or paywall.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vpncat.master.safesecure",
+          "name": "VPN Cat Master",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#22C55E",
+          "signatures": [
+            "d624b564d47e3cc9ede0745977555756019e19ae20280ae60bd18e7fba234cab"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip ads",
       "description": "Skips the ad prompt dialog and the rewarded video and connects directly, while still running the post-ad continuation (connect).",
       "default": true,
@@ -398,6 +470,42 @@
             },
             {
               "version": "4.4.6",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock pro servers",
+      "description": "Selects a Premium server immediately when tapped, skipping the premium dialog and the rewarded-ad unlock gate.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vpncat.master.safesecure",
+          "name": "VPN Cat Master",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#22C55E",
+          "signatures": [
+            "d624b564d47e3cc9ede0745977555756019e19ae20280ae60bd18e7fba234cab"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
