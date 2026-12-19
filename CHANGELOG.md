@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/ghostknow/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-19)
+
+### ✨ New Features
+
+* **ultrasurf:** add paid-version patch for Ultrasurf VPN (us.ultrasurf.mobile.ultrasurf) ([94e682f](https://github.com/ghostknow/morphe-patches/commit/94e682fc1d6fb324b2c88c88be2bb70fd5854a27))
+
 ## [1.9.0](https://github.com/ghostknow/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-19)
 
 ### ✨ New Features
