@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/ghostknow/morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-19)
+
+### ✨ New Features
+
+* **flyfish:** add always-high-speed-member and skip-ads patches for Fly Fish (com.vm.shadowsocks.sockhome) ([f7b80a2](https://github.com/ghostknow/morphe-patches/commit/f7b80a28d1f797d169dfaa2e8959a4312ffb9c59))
+
 ## [1.6.0](https://github.com/ghostknow/morphe-patches/compare/v1.5.0...v1.6.0) (2026-12-17)
 
 ### ✨ New Features

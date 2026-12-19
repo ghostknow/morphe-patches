@@ -1,7 +1,43 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "patches": [
+    {
+      "name": "Always high-speed member",
+      "description": "Reports the account as a high-speed (VIP) member everywhere the app checks, so the high-speed line and VIP UI are always used.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vm.shadowsocks.sockhome",
+          "name": "Fly Fish",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#00BCD4",
+          "signatures": [
+            "19afd3f9c4fd68a5b0212a3bd51fd370b1a5e7c9e0c647f533f79db19d0c2cfa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "86.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Always plus member",
       "description": "Reports the signed-in account as an LIHKG+ member everywhere the app checks.",
@@ -208,6 +244,42 @@
             },
             {
               "version": "10.33",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip ads",
+      "description": "Skips the ad prompt dialog and the rewarded video and connects directly, while still running the post-ad continuation (connect).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.vm.shadowsocks.sockhome",
+          "name": "Fly Fish",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#00BCD4",
+          "signatures": [
+            "19afd3f9c4fd68a5b0212a3bd51fd370b1a5e7c9e0c647f533f79db19d0c2cfa"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "86.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,

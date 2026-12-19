@@ -47,7 +47,25 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.6.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.7.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+<details open>
+<summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.vm.shadowsocks.sockhome`
+
+**🎯 Supported versions:**
+
+| 86.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Always high-speed member](#always-high-speed-member) | Reports the account as a high-speed (VIP) member everywhere the app checks, so the high-speed line and VIP UI are always used. |  |
+| [Skip ads](#skip-ads) | Skips the ad prompt dialog and the rewarded video and connects directly, while still running the post-ad continuation (connect). |  |
+
+</details>
+
 <details open>
 <summary>📦 LIHKG&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
