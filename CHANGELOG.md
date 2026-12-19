@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/ghostknow/morphe-patches/compare/v1.8.0...v1.9.0) (2026-12-19)
+
+### ✨ New Features
+
+* **vpncat:** add license-bypass, unlock-pro-servers and disable-ads patches for VPN Cat Master (com.vpncat.master.safesecure) ([49a1e3f](https://github.com/ghostknow/morphe-patches/commit/49a1e3fe1073770ae7a4cb463e34de350b1e4d31))
+
 ## [1.8.0](https://github.com/ghostknow/morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-19)
 
 ### ✨ New Features

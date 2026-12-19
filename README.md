@@ -52,7 +52,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.8.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
+> **[v1.9.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.9.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;14 patches total
 <details open>
 <summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -172,6 +172,25 @@ Add this repo URL to Morphe Manager:
 |----------|----------------|-----------|
 | [Disable ads](#disable-ads) | Removes all client-side ads and VIP dialogs by reporting the account as VIP everywhere the app checks. |  |
 | [Skip connect ad and claim reward](#skip-connect-ad-and-claim-reward) | Skips the post-connect interstitial ad and immediately triggers the free-hours reward. |  |
+
+</details>
+
+<details open>
+<summary>📦 VPN Cat Master&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<br>
+
+**Package name:** `com.vpncat.master.safesecure`
+
+**🎯 Supported versions:**
+
+| 1.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable ads](#disable-ads) | Forces the ad-free switch to true so no banner, interstitial, app-open or native ads load, regardless of remote config. |  |
+| [Skip Google Play license check](#skip-google-play-license-check) | Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the "not from Google Play" error dialog or paywall. |  |
+| [Unlock pro servers](#unlock-pro-servers) | Selects a Premium server immediately when tapped, skipping the premium dialog and the rewarded-ad unlock gate. |  |
 
 </details>
 
