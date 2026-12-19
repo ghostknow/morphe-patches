@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "patches": [
     {
       "name": "Always high-speed member",
@@ -67,6 +67,47 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Boost rewarded video reward",
+      "description": "Changes the coins granted per rewarded video from 100 to 10000.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rummikubfree",
+          "name": "Rummikub",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#A4C639",
+          "signatures": [
+            "a9c3ee740157819f972cf69d0bbd12fa923627ae3eef7a332088c297e5a02161"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "4.14.18",
+              "versionCodes": {
+                "ARM64_V8A": 20261202,
+                "ARMEABI_V7A": 20261202,
+                "X86_64": 20261202,
+                "X86": 20261202
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -247,6 +288,47 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.rummikubfree",
+          "name": "Rummikub",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#A4C639",
+          "signatures": [
+            "a9c3ee740157819f972cf69d0bbd12fa923627ae3eef7a332088c297e5a02161"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "4.14.18",
+              "versionCodes": {
+                "ARM64_V8A": 20261202,
+                "ARMEABI_V7A": 20261202,
+                "X86_64": 20261202,
+                "X86": 20261202
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

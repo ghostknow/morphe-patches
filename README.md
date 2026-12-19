@@ -52,7 +52,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.7.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;9 patches total
+> **[v1.8.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.8.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;11 patches total
 <details open>
 <summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -85,6 +85,24 @@ Add this repo URL to Morphe Manager:
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Always plus member](#always-plus-member) | Reports the signed-in account as an LIHKG+ member everywhere the app checks. |  |
+
+</details>
+
+<details open>
+<summary>📦 Rummikub&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.rummikubfree`
+
+**🎯 Supported versions:**
+
+| 4.14.18 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Boost rewarded video reward](#boost-rewarded-video-reward) | Changes the coins granted per rewarded video from 100 to 10000. |  |
+| [Remove ads](#remove-ads) | Removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad. |  |
 
 </details>
 

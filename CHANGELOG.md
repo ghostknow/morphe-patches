@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/ghostknow/morphe-patches/compare/v1.7.0...v1.8.0) (2026-12-19)
+
+### ✨ New Features
+
+* **rummikub:** add remove-ads and boost-reward patches for Rummikub (com.rummikubfree) ([d4f8892](https://github.com/ghostknow/morphe-patches/commit/d4f88920f67ecf45aef9cbbea92b05e7dbed7708))
+
 ## [1.7.0](https://github.com/ghostknow/morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-19)
 
 ### ✨ New Features
