@@ -157,4 +157,31 @@ object Constants {
             ),
         ),
     )
+
+    val COMPATIBILITY_FLYFISH = Compatibility(
+        name = "Fly Fish",
+        packageName = "com.vm.shadowsocks.sockhome",
+        // Fly Fish ships as a single APK.
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x00BCD4,
+        signatures = setOf(
+            // Fly Fish 86.0 release certificate (SHA-256 of the signing cert).
+            "19afd3f9c4fd68a5b0212a3bd51fd370b1a5e7c9e0c647f533f79db19d0c2cfa",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patched classes and
+            // method names are not obfuscated, so fingerprints should survive updates.
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "86.0",
+                minSdk = 24,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
 }

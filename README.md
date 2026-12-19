@@ -1,11 +1,11 @@
 # ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV) and **OpenRice 開飯喇** Android apps, built on the
+Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線** and **Fly Fish** Android apps, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Six patches targeting the free-tier limitations of these apps:
+Nine patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -27,6 +27,15 @@ Six patches targeting the free-tier limitations of these apps:
 **OpenRice 開飯喇** (`com.openrice.android`):
 
 6. **Disable ads** — removes all ads by disabling the full-screen and in-feed ad loaders.
+
+**香港遠足路線** (`tsoiyatshing.hikingtrailhk`):
+
+7. **Paid version** — unlocks the paid version by forcing the premium check to return true. Removes ads and unlocks premium features.
+
+**Fly Fish** (`com.vm.shadowsocks.sockhome`):
+
+8. **Always high-speed member** — reports the account as a high-speed (VIP) member everywhere the app checks, so the high-speed line and VIP UI are always used.
+9. **Skip ads** — skips the ad prompt dialog and the rewarded video and connects directly, while still running the post-ad continuation (connect).
 
 ### How to use these patches
 
@@ -189,6 +198,29 @@ Add this repo URL to Morphe Manager:
 - **Server-side promoted content is not touched.** Restaurant listings marked as business
   partners come from the server and are not ads in the app's ad system.
 
+### Always high-speed member (Fly Fish)
+
+- Target: `com.vm.shadowsocks.sockhome`, tested against **86.0** (minSdk 24).
+- Fly Fish stores membership as an integer `MEMBER_TYPE` (2 = Normal, 4/6 = High-speed
+  member). The patch forces all three readers to `6`: the `com.backcn.ss.cache.g.d()`
+  SharedPreferences getter, the `UserInfoData.getMemberType()` API-model getter (which
+  `MainActivity` persists back into the cache on every `/asset/v1/u-property` refresh),
+  and the offline fallback `MainActivity.f0()` that downgrades to `2` when the cached
+  member id is `0`. The high-speed line pool (`e.c()`) is then always selected.
+- **Server-side line distribution is not changed.** The machine list from
+  `/distribute/v1/m-list` is whatever the backend sends, and the Shadowsocks servers
+  only check a shared password — not per-user VIP.
+
+### Skip ads (Fly Fish)
+
+- Fly Fish's only ad is a Google RewardedAd reached through the connect button: `X()`
+  calls `V()`, and when true shows the `AdSubsFragment` "watch ad / subscribe" dialog
+  whose "watch ad" button calls `MainActivity.d()` to load and show the ad. The
+  post-ad continuation (`MainActivity$b.c()`) resets the status and calls `Y(C)` to
+  connect.
+- The patch forces `V()` to `false` (connect directly, no dialog) and replaces `d()`
+  with a direct call to the continuation, so no ad is shown but the connect still runs.
+
 ## 🛠 Files
 
 ```
@@ -205,6 +237,11 @@ patches/src/main/kotlin/app/ghostknow/patches/
   mytvsuper_atv/Fingerprints.kt           fingerprints for the patched methods
   openrice/DisableAdsPatch.kt             disables the full-screen and in-feed ad loaders
   openrice/Fingerprints.kt                fingerprints for the three ad loader methods
+  hikingtrailhk/PaidVersionPatch.kt       forces the premium check to return true
+  hikingtrailhk/Fingerprints.kt           fingerprints for the two premium gates
+  flyfish/ForceVipPatch.kt                forces MEMBER_TYPE to high-speed (VIP) everywhere
+  flyfish/SkipAdsPatch.kt                 skips the ad prompt and RewardedAd, connects directly
+  flyfish/Fingerprints.kt                 fingerprints for the five patched methods
 ```
 
 ## 📄 License
