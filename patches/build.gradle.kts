@@ -43,6 +43,16 @@ tasks {
         mainClass.set("util.RummikubE2ETestKt")
     }
 
+    // Development helper: apply the Ultrasurf VPN patch to a local .apks.
+    register<JavaExec>("testPatchUltrasurf") {
+        description = "Apply the Ultrasurf VPN patches to a local Ultrasurf .apks and verify the premium flag reads are gone"
+
+        dependsOn(build)
+
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("util.UltrasurfE2ETestKt")
+    }
+
     // Used by gradle-semantic-release-plugin.
     publish {
         dependsOn("generatePatchesList")

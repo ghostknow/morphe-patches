@@ -240,4 +240,33 @@ object Constants {
         ),
         formFactor = FormFactor.MOBILE,
     )
+
+    val COMPATIBILITY_ULTRASURF = Compatibility(
+        name = "Ultrasurf VPN",
+        packageName = "us.ultrasurf.mobile.ultrasurf",
+        // Ultrasurf ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0xFF9800,
+        signatures = setOf(
+            // CN=O=Ultrareach (Ultrasurf release certificate)
+            "7933b12808c6079f9f8d6a3e3ebf84351d4a639815d4b7bd42d166dc7e156ded",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patch locates the premium
+            // flag by its field reference, so method and class obfuscation changes do not
+            // matter, but an R8 field rename would need the new name.
+            AppTarget(
+                version = null,
+                minSdk = 32,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "3.3.6",
+                versionCode = 336,
+                minSdk = 32,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
 }

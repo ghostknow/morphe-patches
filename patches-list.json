@@ -332,6 +332,47 @@
       "options": []
     },
     {
+      "name": "Paid version",
+      "description": "Forces the global premium flag to true everywhere, unlocking premium features and skipping banner, interstitial and app-open ads. Rewarded videos still work.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "us.ultrasurf.mobile.ultrasurf",
+          "name": "Ultrasurf VPN",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#FF9800",
+          "signatures": [
+            "7933b12808c6079f9f8d6a3e3ebf84351d4a639815d4b7bd42d166dc7e156ded"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "3.3.6",
+              "versionCodes": {
+                "ARM64_V8A": 336,
+                "ARMEABI_V7A": 336,
+                "X86_64": 336,
+                "X86": 336
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove ads",
       "description": "Removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad.",
       "default": true,

@@ -1,11 +1,11 @@
 # ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish** and **Rummikub** Android apps, built on the
+Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish**, **Rummikub**, **VPN Cat Master** and **Ultrasurf VPN** Android apps, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Eleven patches targeting the free-tier limitations of these apps:
+Fifteen patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -41,6 +41,16 @@ Eleven patches targeting the free-tier limitations of these apps:
 
 10. **Remove ads** — removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad.
 11. **Boost rewarded video reward** — changes the coins granted per rewarded video from 100 to 10000.
+
+**VPN Cat Master** (`com.vpncat.master.safesecure`):
+
+12. **Skip Google Play license check** — skips the PairIP license check so the patched app starts without the "not from Google Play" error dialog or paywall.
+13. **Unlock pro servers** — selects a Premium server immediately when tapped, skipping the premium dialog and the rewarded-ad unlock gate.
+14. **Disable ads** — forces the ad-free switch to true so no banner, interstitial, app-open or native ads load, regardless of remote config.
+
+**Ultrasurf VPN** (`us.ultrasurf.mobile.ultrasurf`):
+
+15. **Paid version** — forces the global premium flag to true everywhere, unlocking premium features and skipping banner, interstitial and app-open ads.
 
 ### How to use these patches
 
@@ -307,6 +317,26 @@ Add this repo URL to Morphe Manager:
 - Combined with "Remove ads" the reward is credited immediately without
   watching a video; on its own it applies after every real rewarded video.
 
+### Paid version (Ultrasurf VPN)
+
+- Target: `us.ultrasurf.mobile.ultrasurf`, tested against **3.3.6** (versionCode 336, minSdk 32).
+- Ultrasurf gates its premium features and every ad surface on one static boolean,
+  `UltraVpnService.D`. It is written from the `mIsPro` SharedPreferences value at
+  startup, the RevenueCat customer-info callback (the `"premium"` entitlement or the
+  earned-premium expiry timestamp), the purchase/restore callbacks, and the
+  reward-expiry reset in `onResume`. The patch rewrites every read of the field:
+  all 17 `sget-boolean` instructions become `const 1`, so the whole app behaves as
+  a paid member regardless of the subscription state.
+- The ad entry point returns immediately while the flag is set, so banner,
+  interstitial (the START1/2/3_AD chain) and app-open (OPEN1_AD) ads never load
+  or show. The user-initiated rewarded videos on the Rewards screen are untouched.
+- The scan matches the field by reference, not by method name, so re-obfuscation
+  of methods between releases does not break it; a renamed field fails fast with
+  a clear error instead of silently doing nothing.
+- **The backend still sees the account as a free user.** Only the client-side
+  gates are removed; server-distributed data (e.g. the country list) is whatever
+  the backend sends.
+
 ## 🛠 Files
 
 ```
@@ -331,6 +361,7 @@ patches/src/main/kotlin/app/ghostknow/patches/
   rummikub/RemoveAdsPatch.kt              native IL2CPP byte patches removing all ads
   rummikub/BoostRewardPatch.kt            native IL2CPP byte patch raising the coin reward to 10000
   rummikub/Il2CppNativePatches.kt         shared byte-site table and verifier for libil2cpp.so
+  ultrasurf/PaidVersionPatch.kt           rewrites every read of the premium flag to true
 ```
 
 ## 📄 License
