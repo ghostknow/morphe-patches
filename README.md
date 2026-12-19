@@ -1,11 +1,11 @@
 # ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線** and **Fly Fish** Android apps, built on the
+Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish** and **Rummikub** Android apps, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Nine patches targeting the free-tier limitations of these apps:
+Eleven patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -36,6 +36,11 @@ Nine patches targeting the free-tier limitations of these apps:
 
 8. **Always high-speed member** — reports the account as a high-speed (VIP) member everywhere the app checks, so the high-speed line and VIP UI are always used.
 9. **Skip ads** — skips the ad prompt dialog and the rewarded video and connects directly, while still running the post-ad continuation (connect).
+
+**Rummikub** (`com.rummikubfree`):
+
+10. **Remove ads** — removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad.
+11. **Boost rewarded video reward** — changes the coins granted per rewarded video from 100 to 10000.
 
 ### How to use these patches
 
@@ -239,6 +244,32 @@ Add this repo URL to Morphe Manager:
 - The patch forces `V()` to `false` (connect directly, no dialog) and replaces `d()`
   with a direct call to the continuation, so no ad is shown but the connect still runs.
 
+### Remove ads (Rummikub)
+
+- Target: `com.rummikubfree`, tested against **4.14.18** (versionCode 20261202, minSdk 32).
+- Rummikub is a Unity IL2CPP game, so its game logic is native ARM64 code inside
+  `lib/arm64-v8a/libil2cpp.so` rather than DEX. The patch edits the raw library
+  bytes: `BaseAdsMaster.Init` and `LoadAds` become a bare `ret` (the ad SDK,
+  consent and dynamic settings are never initialized), the delayed loader and
+  the interstitial coroutine end immediately, and the three reward coroutines
+  set `AdsMaster.RewardPending = true` before ending. The post-ad flow in
+  `BaseFlowMaster.ShowAnyAdPreferRewarded` therefore still runs and coins are
+  still credited, exactly like after a real video.
+- Every byte site is verified against the exact 4.14.18 build before it is
+  replaced; patching any other build fails fast with a clear error instead of
+  corrupting the library.
+- **The reward amount is not changed by this patch** — use "Boost rewarded video reward" for that.
+
+### Boost rewarded video reward (Rummikub)
+
+- `BaseGameSettings.GetRewardedVideoAdReward` normally reads the reward from
+  the settings table (100 coins), scaled by the player's coins and level. The
+  patch replaces its prologue with `mov w0, #10000; ret`, so both the UI that
+  offers the reward and the actual credit (`DatabaseMaster.ModifyCoins`) use
+  10000.
+- Combined with "Remove ads" the reward is credited immediately without
+  watching a video; on its own it applies after every real rewarded video.
+
 ## 🛠 Files
 
 ```
@@ -260,6 +291,9 @@ patches/src/main/kotlin/app/ghostknow/patches/
   flyfish/ForceVipPatch.kt                forces MEMBER_TYPE to high-speed (VIP) everywhere
   flyfish/SkipAdsPatch.kt                 skips the ad prompt and RewardedAd, connects directly
   flyfish/Fingerprints.kt                 fingerprints for the five patched methods
+  rummikub/RemoveAdsPatch.kt              native IL2CPP byte patches removing all ads
+  rummikub/BoostRewardPatch.kt            native IL2CPP byte patch raising the coin reward to 10000
+  rummikub/Il2CppNativePatches.kt         shared byte-site table and verifier for libil2cpp.so
 ```
 
 ## 📄 License

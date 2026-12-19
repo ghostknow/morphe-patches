@@ -158,6 +158,35 @@ object Constants {
         ),
     )
 
+    val COMPATIBILITY_RUMMIKUB = Compatibility(
+        name = "Rummikub",
+        packageName = "com.rummikubfree",
+        // Rummikub ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0xA4C639,
+        signatures = setOf(
+            // CN=Roy Sharon, O=Kimaia
+            "a9c3ee740157819f972cf69d0bbd12fa923627ae3eef7a332088c297e5a02161",
+        ),
+        targets = listOf(
+            // The native byte patches are verified at runtime against the exact
+            // libil2cpp.so of the confirmed build below, so any other build fails
+            // fast with a clear error instead of corrupting the library.
+            AppTarget(
+                version = null,
+                minSdk = 32,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "4.14.18",
+                versionCode = 20261202,
+                minSdk = 32,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
+
     val COMPATIBILITY_FLYFISH = Compatibility(
         name = "Fly Fish",
         packageName = "com.vm.shadowsocks.sockhome",
