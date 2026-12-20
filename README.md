@@ -69,7 +69,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.10.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.10.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
+> **[v1.11.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;19 patches total
 <details open>
 <summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -208,6 +208,26 @@ Add this repo URL to Morphe Manager:
 | [Disable ads](#disable-ads) | Forces the ad-free switch to true so no banner, interstitial, app-open or native ads load, regardless of remote config. |  |
 | [Skip Google Play license check](#skip-google-play-license-check) | Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the "not from Google Play" error dialog or paywall. |  |
 | [Unlock pro servers](#unlock-pro-servers) | Selects a Premium server immediately when tapped, skipping the premium dialog and the rewarded-ad unlock gate. |  |
+
+</details>
+
+<details open>
+<summary>📦 Kai VPN&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
+<br>
+
+**Package name:** `com.virtupn.kai`
+
+**🎯 Supported versions:**
+
+| 26.10.3 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Hide lucky wheel and rating prompts](#hide-lucky-wheel-and-rating-prompts) | Hides the lucky-wheel card (banner slot, rating prompt, wheel + GO button) on the connection-status screen and disables the "rate us" dialog that pops up every third run. |  |
+| [Remove data collection](#remove-data-collection) | Skips the Firebase/FCM initialization (Analytics, Crashlytics, Installations, Sessions, In-App Messaging, Remote Config), disables all AdMob ad requests, and skips the Google UMP consent form. |  |
+| [Skip Google Play license check](#skip-google-play-license-check) | Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the "not from Google Play" paywall or immediate exit. |  |
+| [Unlimited VPN time](#unlimited-vpn-time) | Removes the per-session time limit: the VPN no longer disconnects with "Your time is up" after the earned minutes run out, making the lucky-wheel and rewarded-ad time system unnecessary. |  |
 
 </details>
 

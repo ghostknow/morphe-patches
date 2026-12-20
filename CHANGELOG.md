@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/ghostknow/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-20)
+
+### ✨ New Features
+
+* **kaivpn:** add unlimited-time, license-bypass, data-collection and UI-clean patches for Kai VPN (com.virtupn.kai) ([d5afd4d](https://github.com/ghostknow/morphe-patches/commit/d5afd4d006f4f582b3a569805deb67791963262e))
+
 ## [1.10.0](https://github.com/ghostknow/morphe-patches/compare/v1.9.0...v1.10.0) (2026-12-19)
 
 ### ✨ New Features
