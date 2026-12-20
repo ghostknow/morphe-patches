@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/ghostknow/morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-20)
+
+### ✨ New Features
+
+* **ljdownloader:** add disable-ads and remove-data-collection patches for Lj Video Downloader (com.leavjenn.m3u8downloader) ([d152f6e](https://github.com/ghostknow/morphe-patches/commit/d152f6e1cc8d95fbc3aa9eef061b8f3ab565f9ba))
+
 ## [1.11.0](https://github.com/ghostknow/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-20)
 
 ### ✨ New Features

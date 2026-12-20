@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "patches": [
     {
       "name": "Always high-speed member",
@@ -108,6 +108,47 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ads",
+      "description": "Removes all ads: the download-start interstitial never loads, the list-page banners are hidden instead of loaded, the AppLovin SDK is never initialized, and the ad SDK components and permissions are dropped from the manifest.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.leavjenn.m3u8downloader",
+          "name": "Lj Video Downloader",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#673AB7",
+          "signatures": [
+            "41c407d12e5370e3738850304d0c7b6f1f8d2e2378705258a3ced7f9176ed206"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.1.79",
+              "versionCodes": {
+                "ARM64_V8A": 4202,
+                "ARMEABI_V7A": 4202,
+                "X86_64": 4202,
+                "X86": 4202
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -488,6 +529,47 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove data collection",
+      "description": "Disables Firebase Analytics and Crashlytics collection (manifest meta-data plus the in-code enable flag) and drops the Analytics/Sessions components, the ACRA crash reporter and the ad SDK telemetry entry points from the manifest.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.leavjenn.m3u8downloader",
+          "name": "Lj Video Downloader",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#673AB7",
+          "signatures": [
+            "41c407d12e5370e3738850304d0c7b6f1f8d2e2378705258a3ced7f9176ed206"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "1.1.79",
+              "versionCodes": {
+                "ARM64_V8A": 4202,
+                "ARMEABI_V7A": 4202,
+                "X86_64": 4202,
+                "X86": 4202
+              },
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]

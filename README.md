@@ -69,7 +69,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.11.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.11.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;19 patches total
+> **[v1.12.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.12.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;21 patches total
 <details open>
 <summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -120,6 +120,24 @@ Add this repo URL to Morphe Manager:
 |----------|----------------|-----------|
 | [Boost rewarded video reward](#boost-rewarded-video-reward) | Changes the coins granted per rewarded video from 100 to 10000. |  |
 | [Remove ads](#remove-ads) | Removes all ads (interstitial, rewarded video and rewarded interstitial) while keeping the reward flow that runs after each ad. |  |
+
+</details>
+
+<details open>
+<summary>📦 Lj Video Downloader&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.leavjenn.m3u8downloader`
+
+**🎯 Supported versions:**
+
+| 1.1.79 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Disable ads](#disable-ads) | Removes all ads: the download-start interstitial never loads, the list-page banners are hidden instead of loaded, the AppLovin SDK is never initialized, and the ad SDK components and permissions are dropped from the manifest. |  |
+| [Remove data collection](#remove-data-collection) | Disables Firebase Analytics and Crashlytics collection (manifest meta-data plus the in-code enable flag) and drops the Analytics/Sessions components, the ACRA crash reporter and the ad SDK telemetry entry points from the manifest. |  |
 
 </details>
 

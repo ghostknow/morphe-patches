@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T11:26:40",
-  "description": "## [1.11.0](https://github.com/ghostknow/morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-20)\n\n### ✨ New Features\n\n* **kaivpn:** add unlimited-time, license-bypass, data-collection and UI-clean patches for Kai VPN (com.virtupn.kai) ([d5afd4d](https://github.com/ghostknow/morphe-patches/commit/d5afd4d006f4f582b3a569805deb67791963262e))",
-  "download_url": "https://github.com/ghostknow/morphe-patches/releases/download/v1.11.0/patches-1.11.0.mpp",
+  "created_at": "2026-12-20T11:44:39",
+  "description": "## [1.12.0](https://github.com/ghostknow/morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-20)\n\n### ✨ New Features\n\n* **ljdownloader:** add disable-ads and remove-data-collection patches for Lj Video Downloader (com.leavjenn.m3u8downloader) ([d152f6e](https://github.com/ghostknow/morphe-patches/commit/d152f6e1cc8d95fbc3aa9eef061b8f3ab565f9ba))",
+  "download_url": "https://github.com/ghostknow/morphe-patches/releases/download/v1.12.0/patches-1.12.0.mpp",
   "signature_download_url": "",
-  "version": "1.11.0"
+  "version": "1.12.0"
 }
