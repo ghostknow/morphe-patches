@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T11:44:39",
-  "description": "## [1.12.0](https://github.com/ghostknow/morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-20)\n\n### ✨ New Features\n\n* **ljdownloader:** add disable-ads and remove-data-collection patches for Lj Video Downloader (com.leavjenn.m3u8downloader) ([d152f6e](https://github.com/ghostknow/morphe-patches/commit/d152f6e1cc8d95fbc3aa9eef061b8f3ab565f9ba))",
-  "download_url": "https://github.com/ghostknow/morphe-patches/releases/download/v1.12.0/patches-1.12.0.mpp",
+  "created_at": "2026-12-20T15:37:06",
+  "description": "## [1.13.0](https://github.com/ghostknow/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-20)\n\n### ✨ New Features\n\n* **atvtools:** add unlock-pro, disable-ads and remove-data-collection patches for atvTools (dev.vodik7.atvtools) ([2f0a1d4](https://github.com/ghostknow/morphe-patches/commit/2f0a1d46ffd1d9b2d8c053674105a621a5655852))",
+  "download_url": "https://github.com/ghostknow/morphe-patches/releases/download/v1.13.0/patches-1.13.0.mpp",
   "signature_download_url": "",
-  "version": "1.12.0"
+  "version": "1.13.0"
 }

@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/ghostknow/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-20)
+
+### ✨ New Features
+
+* **atvtools:** add unlock-pro, disable-ads and remove-data-collection patches for atvTools (dev.vodik7.atvtools) ([2f0a1d4](https://github.com/ghostknow/morphe-patches/commit/2f0a1d46ffd1d9b2d8c053674105a621a5655852))
+
 ## [1.12.0](https://github.com/ghostknow/morphe-patches/compare/v1.11.0...v1.12.0) (2026-12-20)
 
 ### ✨ New Features

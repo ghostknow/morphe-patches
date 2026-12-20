@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "patches": [
     {
       "name": "Always high-speed member",
@@ -108,6 +108,47 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ads",
+      "description": "Removes all ads: the interstitial never shows, the native ad widget never renders, and the ad-only permissions are dropped from the manifest.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "dev.vodik7.atvtools",
+          "name": "atvTools",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#26A69A",
+          "signatures": [
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.3.2",
+              "versionCodes": {
+                "ARM64_V8A": 49,
+                "ARMEABI_V7A": 49,
+                "X86_64": 49,
+                "X86": 49
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -497,6 +538,47 @@
     },
     {
       "name": "Remove data collection",
+      "description": "Disables Firebase Analytics and Crashlytics collection (manifest meta-data) and drops the Analytics/Sessions components, the AppMeasurement services and the ACRA crash reporter from the manifest.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "dev.vodik7.atvtools",
+          "name": "atvTools",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#26A69A",
+          "signatures": [
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.3.2",
+              "versionCodes": {
+                "ARM64_V8A": 49,
+                "ARMEABI_V7A": 49,
+                "X86_64": 49,
+                "X86": 49
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove data collection",
       "description": "Skips the Firebase/FCM initialization (Analytics, Crashlytics, Installations, Sessions, In-App Messaging, Remote Config), disables all AdMob ad requests, and skips the Google UMP consent form.",
       "default": true,
       "category": null,
@@ -760,6 +842,47 @@
               },
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks every premium feature locally: the billing purchase list is seeded with a synthetic purchase (and re-seeded when the Play query returns empty), so the paid gates open without a Play purchase.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "dev.vodik7.atvtools",
+          "name": "atvTools",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#26A69A",
+          "signatures": [
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "1.3.2",
+              "versionCodes": {
+                "ARM64_V8A": 49,
+                "ARMEABI_V7A": 49,
+                "X86_64": 49,
+                "X86": 49
+              },
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
