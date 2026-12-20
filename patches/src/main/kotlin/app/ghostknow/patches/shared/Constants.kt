@@ -297,6 +297,35 @@ object Constants {
         formFactor = FormFactor.MOBILE,
     )
 
+    val COMPATIBILITY_ATVTOOLS = Compatibility(
+        name = "atvTools",
+        packageName = "dev.vodik7.atvtools",
+        // atvTools ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x26A69A,
+        signatures = setOf(
+            // CN=Android, OU=Android, O=Google Inc. (Play release certificate)
+            "27c97c3fe97f85b061ee5683cc95d4f024c35909a38d2f72965ecef2b013c672",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patched methods are
+            // located by stable string constants and instruction shapes, so they
+            // usually survive updates.
+            AppTarget(
+                version = null,
+                minSdk = 26,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "1.3.2",
+                versionCode = 49,
+                minSdk = 26,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
+
     val COMPATIBILITY_ULTRASURF = Compatibility(
         name = "Ultrasurf VPN",
         packageName = "us.ultrasurf.mobile.ultrasurf",

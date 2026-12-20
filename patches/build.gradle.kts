@@ -73,6 +73,16 @@ tasks {
         mainClass.set("util.LjDownloaderE2ETestKt")
     }
 
+    // Development helper: apply the atvTools patches to a local APK.
+    register<JavaExec>("testPatchAtvTools") {
+        description = "Apply the atvTools patches to a local APK and verify the patched dex"
+
+        dependsOn(build)
+
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("util.AtvToolsE2ETestKt")
+    }
+
     // Used by gradle-semantic-release-plugin.
     publish {
         dependsOn("generatePatchesList")
