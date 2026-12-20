@@ -53,6 +53,16 @@ tasks {
         mainClass.set("util.UltrasurfE2ETestKt")
     }
 
+    // Development helper: apply the Kai VPN patches to a local .apks.
+    register<JavaExec>("testPatchKaiVpn") {
+        description = "Apply the Kai VPN patches to a local Kai VPN .apks and verify the patched dex"
+
+        dependsOn(build)
+
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("util.KaiVPNE2ETestKt")
+    }
+
     // Used by gradle-semantic-release-plugin.
     publish {
         dependsOn("generatePatchesList")

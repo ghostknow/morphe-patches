@@ -241,6 +241,34 @@ object Constants {
         formFactor = FormFactor.MOBILE,
     )
 
+    val COMPATIBILITY_KAIVPN = Compatibility(
+        name = "Kai VPN",
+        packageName = "com.virtupn.kai",
+        // Kai VPN ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x049172,
+        signatures = setOf(
+            // CN=Android, OU=Android, O=Google Inc. (release certificate of the .apks bundle)
+            "4e41012669600ab47daa060da49bda1a4abb120b6e03034329876bb6c5392db1",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patched methods are located by
+            // stable string constants and instruction shapes, so they usually survive updates.
+            AppTarget(
+                version = null,
+                minSdk = 32,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "26.10.3",
+                versionCode = 3,
+                minSdk = 32,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
+
     val COMPATIBILITY_ULTRASURF = Compatibility(
         name = "Ultrasurf VPN",
         packageName = "us.ultrasurf.mobile.ultrasurf",

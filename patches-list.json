@@ -296,6 +296,47 @@
       "options": []
     },
     {
+      "name": "Hide lucky wheel and rating prompts",
+      "description": "Hides the lucky-wheel card (banner slot, rating prompt, wheel + GO button) on the connection-status screen and disables the \"rate us\" dialog that pops up every third run.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.virtupn.kai",
+          "name": "Kai VPN",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#049172",
+          "signatures": [
+            "4e41012669600ab47daa060da49bda1a4abb120b6e03034329876bb6c5392db1"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.10.3",
+              "versionCodes": {
+                "ARM64_V8A": 3,
+                "ARMEABI_V7A": 3,
+                "X86_64": 3,
+                "X86": 3
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Paid version",
       "description": "Unlocks the paid version by forcing the premium check to return true. Removes ads and unlocks premium features.",
       "default": true,
@@ -414,6 +455,88 @@
       "options": []
     },
     {
+      "name": "Remove data collection",
+      "description": "Skips the Firebase/FCM initialization (Analytics, Crashlytics, Installations, Sessions, In-App Messaging, Remote Config), disables all AdMob ad requests, and skips the Google UMP consent form.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.virtupn.kai",
+          "name": "Kai VPN",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#049172",
+          "signatures": [
+            "4e41012669600ab47daa060da49bda1a4abb120b6e03034329876bb6c5392db1"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.10.3",
+              "versionCodes": {
+                "ARM64_V8A": 3,
+                "ARMEABI_V7A": 3,
+                "X86_64": 3,
+                "X86": 3
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip Google Play license check",
+      "description": "Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the \"not from Google Play\" paywall or immediate exit.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.virtupn.kai",
+          "name": "Kai VPN",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#049172",
+          "signatures": [
+            "4e41012669600ab47daa060da49bda1a4abb120b6e03034329876bb6c5392db1"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.10.3",
+              "versionCodes": {
+                "ARM64_V8A": 3,
+                "ARMEABI_V7A": 3,
+                "X86_64": 3,
+                "X86": 3
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip Google Play license check",
       "description": "Skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the \"not from Google Play\" error dialog or paywall.",
       "default": true,
@@ -514,6 +637,47 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlimited VPN time",
+      "description": "Removes the per-session time limit: the VPN no longer disconnects with \"Your time is up\" after the earned minutes run out, making the lucky-wheel and rewarded-ad time system unnecessary.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.virtupn.kai",
+          "name": "Kai VPN",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#049172",
+          "signatures": [
+            "4e41012669600ab47daa060da49bda1a4abb120b6e03034329876bb6c5392db1"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.10.3",
+              "versionCodes": {
+                "ARM64_V8A": 3,
+                "ARMEABI_V7A": 3,
+                "X86_64": 3,
+                "X86": 3
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

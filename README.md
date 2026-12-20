@@ -1,11 +1,11 @@
 # ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish**, **Rummikub**, **VPN Cat Master** and **Ultrasurf VPN** Android apps, built on the
+Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish**, **Rummikub**, **VPN Cat Master**, **Ultrasurf VPN** and **Kai VPN** Android apps, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Fifteen patches targeting the free-tier limitations of these apps:
+Nineteen patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -51,6 +51,13 @@ Fifteen patches targeting the free-tier limitations of these apps:
 **Ultrasurf VPN** (`us.ultrasurf.mobile.ultrasurf`):
 
 15. **Paid version** — forces the global premium flag to true everywhere, unlocking premium features and skipping banner, interstitial and app-open ads.
+
+**Kai VPN** (`com.virtupn.kai`):
+
+16. **Unlimited VPN time** — removes the per-session time limit: the VPN no longer disconnects with "Your time is up" after the earned minutes run out, making the lucky-wheel and rewarded-ad time system unnecessary.
+17. **Skip Google Play license check** — skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the "not from Google Play" paywall or immediate exit.
+18. **Remove data collection** — skips the Firebase/FCM initialization (Analytics, Crashlytics, Installations, Sessions, In-App Messaging, Remote Config), disables all AdMob ad requests, and skips the Google UMP consent form.
+19. **Hide lucky wheel and rating prompts** — hides the lucky-wheel card (banner slot, rating prompt, wheel + GO button) on the connection-status screen and disables the "rate us" dialog that pops up every third run.
 
 ### How to use these patches
 
@@ -354,6 +361,53 @@ Add this repo URL to Morphe Manager:
   gates are removed; server-distributed data (e.g. the country list) is whatever
   the backend sends.
 
+### Unlimited VPN time (Kai VPN)
+
+- Target: `com.virtupn.kai`, tested against **26.10.3** (versionCode 3, minSdk 32).
+- Kai VPN grants every connection a fixed amount of "earned" time (59 minutes by
+  default; its remote config can lower it). A utility-class check compares the
+  elapsed connection time against the earned minutes on every new socket, and
+  when the time is up it stops the VPN service and shows the "Your time is up"
+  notification; the user then has to spin the lucky wheel (+5 minutes) or watch
+  a rewarded ad to continue.
+- The check is a static void no-arg method identified by its "sys" string
+  constant, its `System.currentTimeMillis` call and its `stopVService` call —
+  the app is fully R8-obfuscated, so class and method names are not stable.
+  The patch makes it return immediately, so the connection never drops. The
+  countdown display stops at 00:00:00 — cosmetic only.
+
+### Remove data collection (Kai VPN)
+
+- Kai VPN collects data through four independent channels; the patch disables
+  all of them. Like the other Kai VPN patches it matches by stable string
+  constants and instruction shapes, never by R8 names, and fails fast with a
+  clear error if a shape changes.
+- `MainApp.onCreate` gets a `goto` after the `w = this` store that jumps over
+  the FirebaseApp.initializeApp + FirebaseMessaging block, so no Firebase
+  component (Analytics, Crashlytics, Installations, Sessions, In-App Messaging,
+  Remote Config, FCM) is ever initialized. MMKV and the v2rayNG settings init
+  below the block are kept.
+- The remote-config parser's four ad-unit stores (`AD_UNIT_BEFORE_CONNECT`,
+  `AD_UNIT_SPLASH`, `AD_UINT_BANNER`, `AD_UNIT_REWARDED`) are forced to
+  `"nil"`, and the ad-unit getter is made to always return `"nil"`, so every
+  ad placement resolves to "no unit" and no AdMob request is ever made. The
+  pre-connect interstitial then fails fast through its normal error path and
+  the connect flow continues without an ad.
+- The Google UMP consent form is skipped on both of its display paths: the
+  consent-decision method is forced onto its "no form needed" branch, and the
+  inline form step's equality check is forced true so it always skips.
+
+### Hide lucky wheel and rating prompts (Kai VPN)
+
+- The connection-status screen carries a card holding the banner-ad slot, the
+  "Enjoying Kai VPN?" rating prompt and the lucky wheel ("Need more time? Spin
+  the wheel" + GO + the result label). With unlimited time and no ads it is
+  dead weight: the view-binding class is located by its `LuckyWheelView`
+  constructor parameter, the first `MaterialCardView` field store is the
+  wheel card, and a `setVisibility(GONE)` is appended to the constructor.
+- The separate "rate us" dialog (shown every third run until rated) is disabled
+  by forcing its `RUN_COUNT % 3` remainder check to a non-zero value.
+
 ## 🛠 Files
 
 ```
@@ -379,6 +433,11 @@ patches/src/main/kotlin/app/ghostknow/patches/
   rummikub/BoostRewardPatch.kt            native IL2CPP byte patch raising the coin reward to 10000
   rummikub/Il2CppNativePatches.kt         shared byte-site table and verifier for libil2cpp.so
   ultrasurf/PaidVersionPatch.kt           rewrites every read of the premium flag to true
+  kaivpn/UnlimitedVpnTimePatch.kt         early-returns the per-session time-limit check
+  kaivpn/LicenseBypassPatch.kt            early-returns the PairIP license check
+  kaivpn/RemoveDataCollectionPatch.kt     skips Firebase/FCM, nils the ad units, skips the UMP consent form
+  kaivpn/HideWheelAndRatingPatch.kt       hides the lucky-wheel card and the rating dialog
+  kaivpn/Fingerprints.kt                  string/shape fingerprints for the obfuscated targets
 ```
 
 ## 📄 License
