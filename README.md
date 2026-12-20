@@ -1,11 +1,11 @@
 # ghostknow Patches for Morphe
 
-Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish**, **Rummikub**, **VPN Cat Master**, **Ultrasurf VPN** and **Kai VPN** Android apps, built on the
+Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & Android TV), **OpenRice 開飯喇**, **香港遠足路線**, **Fly Fish**, **Rummikub**, **VPN Cat Master**, **Ultrasurf VPN**, **Kai VPN**, **Lj Video Downloader** and **atvTools** Android apps, built on the
 [Morphe](https://morphe.software) patcher. Not affiliated with Morphe.
 
 ## ❓ About
 
-Nineteen patches targeting the free-tier limitations of these apps:
+Twenty-four patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -58,6 +58,17 @@ Nineteen patches targeting the free-tier limitations of these apps:
 17. **Skip Google Play license check** — skips the PairIP license check (installer source + Play licensing service) so the patched app starts without the "not from Google Play" paywall or immediate exit.
 18. **Remove data collection** — skips the Firebase/FCM initialization (Analytics, Crashlytics, Installations, Sessions, In-App Messaging, Remote Config), disables all AdMob ad requests, and skips the Google UMP consent form.
 19. **Hide lucky wheel and rating prompts** — hides the lucky-wheel card (banner slot, rating prompt, wheel + GO button) on the connection-status screen and disables the "rate us" dialog that pops up every third run.
+
+**Lj Video Downloader** (`com.leavjenn.m3u8downloader`):
+
+20. **Disable ads** — removes all ads: the download-start interstitial never loads, the list-page banners are hidden instead of loaded, and the AppLovin SDK is never initialized.
+21. **Remove data collection** — disables Firebase Analytics and Crashlytics collection and drops the telemetry components from the manifest.
+
+**atvTools** (`dev.vodik7.atvtools`):
+
+22. **Unlock Pro** — unlocks every premium feature locally by seeding the billing purchase list with a synthetic purchase, so the paid gates open without a Play purchase.
+23. **Disable ads** — removes all ads: the interstitial never shows, the native ad widget never renders, and the ad-only permissions are dropped from the manifest.
+24. **Remove data collection** — disables Firebase Analytics and Crashlytics collection via manifest meta-data and drops the telemetry components from the manifest.
 
 ### How to use these patches
 
@@ -465,6 +476,72 @@ Add this repo URL to Morphe Manager:
 - The separate "rate us" dialog (shown every third run until rated) is disabled
   by forcing its `RUN_COUNT % 3` remainder check to a non-zero value.
 
+### Disable ads (Lj Video Downloader)
+
+- Target: `com.leavjenn.m3u8downloader`, tested against **1.1.79** (versionCode 4202, minSdk 24).
+- The app shows ads through the AppLovin MAX SDK: a banner at the top of both
+  list pages and an interstitial ~600 ms after every download start. There is
+  no paid tier, so the ads are the only gate.
+- The patch makes the interstitial loader (`MainActivity.h()`, which creates
+  and loads the `MaxInterstitialAd`) return immediately, replaces the banner
+  loader with `setVisibility(GONE)` + return (both list layouts also mark
+  their `MaxAdView` gone so no blank gap remains), jumps over the
+  `AppLovinSdk.initialize(...)` block in `MainActivity.onCreate`, and removes
+  the ad SDK components, the ad-only permissions (`AD_ID`,
+  `ACCESS_ADSERVICES_*`) and the dead interstitial debug switch from the
+  manifest.
+
+### Remove data collection (Lj Video Downloader)
+
+- Flips the two Crashlytics enable writes in `App.onCreate` (`Boolean.TRUE`
+  becomes `FALSE`, and the persisted preference becomes `false`), so the
+  component reports "collection disabled" and never registers its crash
+  handler.
+- Adds `firebase_analytics_collection_enabled=false` and
+  `firebase_crashlytics_collection_enabled=false` meta-data to
+  `<application>` and removes the Analytics/Sessions registrars, the
+  AppMeasurement services and the bundled ACRA crash reporter from the
+  manifest.
+
+### Unlock Pro (atvTools)
+
+- Target: `dev.vodik7.atvtools`, tested against **1.3.2** (versionCode 49, minSdk 26).
+- The app gates every premium feature (multi-file install/upload, app
+  management, permission management, remote/mouse/keyboard input, …) on the
+  purchase list held by the billing singleton `m8/e`: a `MutableStateFlow`
+  seeded from an empty list and refreshed from the Play Billing query. With
+  no purchase on the Google account the list stays empty and everything
+  stays locked.
+- The patch replaces the empty-list seed in the `m8/e` constructor with a
+  list containing one synthetic `J4/j` purchase whose JSON carries
+  `local_unlock_token`, and re-injects it in the billing callback whenever
+  the Play query returns an empty list, so a later empty query cannot
+  re-lock the app.
+- The "Premium" entry in the More menu stays in every state — it is the
+  restore-purchases / buy-coffee page; clicking it as a pro user no longer
+  opens the purchase page or an ad.
+
+### Disable ads (atvTools)
+
+- The interstitial loader/shower `MainActivity.n()` returns immediately, so
+  nothing pops up after a device action.
+- The native ad slot in the Compose UI (`r8/d.a(I, Li0/s;)V`) renders only
+  when the readiness probe `i0/s.R(IZ)Z` returns true; the patch forces the
+  probe result to false, so the widget skips rendering and the slot
+  collapses.
+- The ad-only permissions (`AD_ID`, `ACCESS_ADSERVICES_*`) and the
+  adservices library are removed from the manifest.
+
+### Remove data collection (atvTools)
+
+- Adds `firebase_analytics_collection_enabled=false`,
+  `firebase_crashlytics_collection_enabled=false` and the three
+  `google_analytics_default_allow_*` switches as `false` meta-data on
+  `<application>`, so no analytics events are queued or sent and no crash
+  reports are collected.
+- Removes the Analytics/Sessions registrars, the AppMeasurement services and
+  any ACRA components from the manifest.
+
 ## 🛠 Files
 
 ```
@@ -495,6 +572,11 @@ patches/src/main/kotlin/app/ghostknow/patches/
   kaivpn/RemoveDataCollectionPatch.kt     skips Firebase/FCM, nils the ad units, skips the UMP consent form
   kaivpn/HideWheelAndRatingPatch.kt       hides the lucky-wheel card and the rating dialog
   kaivpn/Fingerprints.kt                  string/shape fingerprints for the obfuscated targets
+  ljdownloader/DisableAdsPatch.kt         no-ops the interstitial, hides banners, skips AppLovin init
+  ljdownloader/RemoveDataCollectionPatch.kt  flips the Crashlytics flag, drops telemetry components
+  atvtools/UnlockProPatch.kt              seeds the billing purchase list with a synthetic purchase
+  atvtools/DisableAdsPatch.kt             no-ops the interstitial, forces the native-ad probe to false
+  atvtools/RemoveDataCollectionPatch.kt   switches off Firebase collection via manifest meta-data
 ```
 
 ## 📄 License
