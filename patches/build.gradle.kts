@@ -63,6 +63,16 @@ tasks {
         mainClass.set("util.KaiVPNE2ETestKt")
     }
 
+    // Development helper: apply the Lj Video Downloader patches to a local .apks.
+    register<JavaExec>("testPatchLjDownloader") {
+        description = "Apply the Lj Video Downloader patches to a local Lj Video Downloader .apks and verify the patched dex"
+
+        dependsOn(build)
+
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("util.LjDownloaderE2ETestKt")
+    }
+
     // Used by gradle-semantic-release-plugin.
     publish {
         dependsOn("generatePatchesList")

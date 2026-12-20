@@ -269,6 +269,34 @@ object Constants {
         formFactor = FormFactor.MOBILE,
     )
 
+    val COMPATIBILITY_LJVIDEO = Compatibility(
+        name = "Lj Video Downloader",
+        packageName = "com.leavjenn.m3u8downloader",
+        // Lj Video Downloader ships as a split APK archive (.apks).
+        apkFileType = ApkFileType.APKS,
+        appIconColor = 0x673AB7,
+        signatures = setOf(
+            // CN=Android, OU=Android, O=Google Inc. (release certificate of the .apks bundle)
+            "41c407d12e5370e3738850304d0c7b6f1f8d2e2378705258a3ced7f9176ed206",
+        ),
+        targets = listOf(
+            // Any newer release is accepted experimentally: the patched methods are located by
+            // stable string constants and instruction shapes, so they usually survive updates.
+            AppTarget(
+                version = null,
+                minSdk = 24,
+                isExperimental = true,
+            ),
+            // Confirmed working version.
+            AppTarget(
+                version = "1.1.79",
+                versionCode = 4202,
+                minSdk = 24,
+            ),
+        ),
+        formFactor = FormFactor.MOBILE,
+    )
+
     val COMPATIBILITY_ULTRASURF = Compatibility(
         name = "Ultrasurf VPN",
         packageName = "us.ultrasurf.mobile.ultrasurf",
