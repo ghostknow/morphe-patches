@@ -80,7 +80,7 @@ Add this repo URL to Morphe Manager:
 </a>
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.13.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.13.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;24 patches total
+> **[v1.14.0](https://github.com/ghostknow/morphe-patches/releases/tag/v1.14.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details open>
 <summary>📦 Fly Fish&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -135,7 +135,7 @@ Add this repo URL to Morphe Manager:
 </details>
 
 <details open>
-<summary>📦 atvTools&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
+<summary>📦 atvTools&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
 
 **Package name:** `dev.vodik7.atvtools`
@@ -148,6 +148,7 @@ Add this repo URL to Morphe Manager:
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Disable ads](#disable-ads) | Removes all ads: the interstitial never shows, the native ad widget never renders, and the ad-only permissions are dropped from the manifest. |  |
+| [Fix startup crash](#fix-startup-crash) | Disables the static initializers of the embedded adb native library (liba.so): on re-signed builds one of them fails and kills the process from native code during library load; the JNI entry points stay available. |  |
 | [Remove data collection](#remove-data-collection) | Disables Firebase Analytics and Crashlytics collection (manifest meta-data) and drops the Analytics/Sessions components, the AppMeasurement services and the ACRA crash reporter from the manifest. |  |
 | [Unlock Pro](#unlock-pro) | Unlocks every premium feature locally: the billing purchase list is seeded with a synthetic purchase (and re-seeded when the Play query returns empty), so the paid gates open without a Play purchase. |  |
 

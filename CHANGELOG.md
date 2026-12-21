@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/ghostknow/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-21)
+
+### ✨ New Features
+
+* **atvtools:** add fix-startup-crash patch disabling the liba static initializers ([cc4ced9](https://github.com/ghostknow/morphe-patches/commit/cc4ced98983721a300fd259a937651c2a1d19e9a))
+
 ## [1.13.0](https://github.com/ghostknow/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-20)
 
 ### ✨ New Features
