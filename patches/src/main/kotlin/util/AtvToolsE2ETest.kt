@@ -2,6 +2,7 @@ package util
 
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
+import app.morphe.patcher.apk.ApkMerger
 import app.morphe.patcher.patch.loadPatchesFromJar
 import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
@@ -29,7 +30,8 @@ import kotlinx.coroutines.runBlocking
  *   - the billing state is seeded with the synthetic purchase (constructor
  *     and billing callback),
  *   - the interstitial loader early-returns,
- *   - the native-ad readiness probe is forced to false.
+ *   - the native-ad readiness probe is forced to false,
+ *   - the liba.so static initializers are disabled.
  *
  * The manifest changes are verified separately with aapt2, e.g.:
  *   aapt2 dump xmltree --file AndroidManifest.xml <output.apk>
@@ -39,7 +41,7 @@ private const val FAKE_PURCHASE_TOKEN = "local_unlock_token"
 
 fun main(args: Array<String>) {
     val defaultDir = File("C:/Users/Boris/Desktop/Project/TmpFolder")
-    val input = File(args.getOrNull(0) ?: defaultDir.resolve("work/orig_install/base.apk").path)
+    val input = File(args.getOrNull(0) ?: defaultDir.resolve("work/orig_install/atvtools_1.3.2.apks").path)
     val output = File(args.getOrNull(1) ?: defaultDir.resolve("work/e2e_atv_patched.apk").path)
     val tmp = File(args.getOrNull(2) ?: defaultDir.resolve("work/e2e-atv-tmp").path)
     require(input.exists()) { "input not found: $input" }
@@ -55,9 +57,22 @@ fun main(args: Array<String>) {
             patch.compatibility?.any { it.packageName == PACKAGE_NAME } == true
         }
     println("atvTools patches loaded: " + patches.map { it.name })
-    check(patches.size == 3) { "expected 3 atvTools patches, got ${patches.size}" }
+    check(patches.size == 4) { "expected 4 atvTools patches, got ${patches.size}" }
 
-    Patcher(PatcherConfig(apkFile = input, temporaryFilesPath = tmp)).use { patcher ->
+    // The patcher works on a single APK; merge the splits of a bundle first,
+    // like Morphe Desktop does before patching.
+    tmp.deleteRecursively()
+    tmp.mkdirs()
+    val patchInput = if (isBundle(input)) {
+        val merged = File(tmp, "merged.apk")
+        println("merging bundle ${input.name} -> ${merged.name}")
+        ApkMerger().merge(input, merged)
+        merged
+    } else {
+        input
+    }
+
+    Patcher(PatcherConfig(apkFile = patchInput, temporaryFilesPath = tmp)).use { patcher ->
         patcher += patches.toSet()
         val results = runBlocking { patcher.invoke().toList() }
         for (result in results) {
@@ -144,6 +159,93 @@ private fun verifyPatched(apk: File) {
         "the native-ad readiness probe is not forced to false"
     }
     println("verify: native-ad readiness probe forced to false")
+
+    // 4. The liba.so static initializers are disabled.
+    val libA = extractEntry(apk, "lib/arm64-v8a/liba.so")
+    verifyLibaInitDisabled(libA)
+    println("verify: liba.so static initializers disabled")
+}
+
+private fun extractEntry(apk: File, name: String): ByteArray =
+    ZipFile(apk).use { zip ->
+        val entry = zip.getEntry(name) ?: error("$name not found in the patched apk")
+        zip.getInputStream(entry).use { it.readBytes() }
+    }
+
+/** A bundle (e.g. .apks) has no AndroidManifest.xml at the root of its zip. */
+private fun isBundle(file: File): Boolean =
+    ZipFile(file).use { zip -> zip.getEntry("AndroidManifest.xml") == null }
+
+private fun verifyLibaInitDisabled(bytes: ByteArray) {
+    val shoff = readU64(bytes, 0x28).toInt()
+    val shentsize = readU16(bytes, 0x3A)
+    val shnum = readU16(bytes, 0x3C)
+    val shstrndx = readU16(bytes, 0x3E)
+    check(shoff > 0 && shentsize >= 64 && shnum > 0 && shstrndx < shnum) {
+        "not a 64-bit ELF with sections"
+    }
+    val strOff = readU64(bytes, shoff + shstrndx * shentsize + 24).toInt()
+    var initAddr = -1L
+    var initSize = -1L
+    val relaSections = mutableListOf<Pair<Long, Long>>()
+    for (index in 0 until shnum) {
+        val header = shoff + index * shentsize
+        val name = readCString(bytes, strOff + readU32(bytes, header).toInt())
+        val type = readU32(bytes, header + 4).toLong()
+        val addr = readU64(bytes, header + 16)
+        val offset = readU64(bytes, header + 24)
+        val size = readU64(bytes, header + 32)
+        if (name == ".init_array" && initAddr < 0) {
+            initAddr = addr
+            initSize = size
+        } else if (type == 4L && size > 0) {
+            relaSections += offset to size
+        }
+    }
+    check(initAddr >= 0 && initSize == 13 * 8L) { "unexpected .init_array" }
+    var inRange = 0
+    var relativeInRange = 0
+    for ((relaOffset, relaSize) in relaSections) {
+        var entry = relaOffset
+        val end = relaOffset + relaSize - 24
+        while (entry <= end) {
+            val roff = readU64(bytes, entry.toInt())
+            val rinfo = readU64(bytes, (entry + 8).toInt())
+            val radd = readU64(bytes, (entry + 16).toInt())
+            if (roff >= initAddr && roff < initAddr + initSize) {
+                inRange++
+                check(radd == 0L) { "init_array slot $roff still has addend 0x${radd.toString(16)}" }
+                if ((rinfo and 0xFFFFFFFFL) == 1027L) relativeInRange++
+            }
+            entry += 24
+        }
+    }
+    check(inRange == 13 && relativeInRange == 12) {
+        "expected 13 init_array relocations (12 relative), found $inRange/$relativeInRange"
+    }
+}
+
+private fun readU16(bytes: ByteArray, offset: Int): Int =
+    (bytes[offset].toInt() and 0xFF) or (bytes[offset + 1].toInt() shl 8)
+
+private fun readCString(bytes: ByteArray, offset: Int): String {
+    var end = offset
+    while (end < bytes.size && bytes[end] != 0.toByte()) end++
+    return String(bytes, offset, end - offset, Charsets.US_ASCII)
+}
+
+private fun readU32(bytes: ByteArray, offset: Int): Long =
+    (bytes[offset].toLong() and 0xFF) or
+        ((bytes[offset + 1].toLong() and 0xFF) shl 8) or
+        ((bytes[offset + 2].toLong() and 0xFF) shl 16) or
+        ((bytes[offset + 3].toLong() and 0xFF) shl 24)
+
+private fun readU64(bytes: ByteArray, offset: Int): Long {
+    var value = 0L
+    for (shift in 0 until 64 step 8) {
+        value = value or ((bytes[offset + shift / 8].toLong() and 0xFF) shl shift)
+    }
+    return value
 }
 
 private fun Method.firstInstructionOpcode(): Opcode? =
