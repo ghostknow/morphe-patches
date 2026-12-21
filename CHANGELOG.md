@@ -1,3 +1,9 @@
+## [1.14.1](https://github.com/ghostknow/morphe-patches/compare/v1.14.0...v1.14.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **atvtools:** clear the liba init relocations entirely so the slots stay NULL ([1a99d48](https://github.com/ghostknow/morphe-patches/commit/1a99d4868ce53874aea7b5523e0e028ee9731a3b))
+
 ## [1.14.0](https://github.com/ghostknow/morphe-patches/compare/v1.13.0...v1.14.0) (2026-12-21)
 
 ### ✨ New Features
