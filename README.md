@@ -5,7 +5,7 @@ Unofficial patch bundle for the **穿梭**, **LIHKG**, **myTV SUPER** (mobile & 
 
 ## ❓ About
 
-Twenty-four patches targeting the free-tier limitations of these apps:
+Twenty-five patches targeting the free-tier limitations of these apps:
 
 **穿梭** (`com.fobwifi.normal`):
 
@@ -69,6 +69,7 @@ Twenty-four patches targeting the free-tier limitations of these apps:
 22. **Unlock Pro** — unlocks every premium feature locally by seeding the billing purchase list with a synthetic purchase, so the paid gates open without a Play purchase.
 23. **Disable ads** — removes all ads: the interstitial never shows, the native ad widget never renders, and the ad-only permissions are dropped from the manifest.
 24. **Remove data collection** — disables Firebase Analytics and Crashlytics collection via manifest meta-data and drops the telemetry components from the manifest.
+25. **Fix startup crash** — disables the static initializers of the embedded adb native library (`liba.so`), which otherwise kill re-signed builds from native code during library load.
 
 ### How to use these patches
 
@@ -543,6 +544,28 @@ Add this repo URL to Morphe Manager:
 - Removes the Analytics/Sessions registrars, the AppMeasurement services and
   any ACRA components from the manifest.
 
+### Fix startup crash (atvTools)
+
+- Target: `dev.vodik7.atvtools`, tested against **1.3.2** (versionCode 49, minSdk 26).
+- atvTools talks to its devices through the embedded adb native library
+  `liba.so`. That library registers thirteen static initializers through
+  `R_AARCH64_RELATIVE` relocations into `.init_array`, and they run when
+  `System.loadLibrary` loads it. On builds re-signed with anything other than
+  the Play release certificate, one of those initializers fails (it logs
+  `Adb: Failed: 13`) and then kills the process from native code while the
+  load is still running, so no Java-level handler can catch it; the app dies
+  at startup or on the first ADB use.
+- The patch clears the relocation type and addend of those relocations inside
+  the stored library, so the `.init_array` slots stay NULL and the linker
+  skips them instead of calling the library base (whose ELF header would
+  execute as code). The library's JNI entry points
+  (`Java_k0_a_nativeActions`) are ordinary exported symbols and keep working;
+  the state the skipped initializers would have prepared is set up lazily by
+  the first call instead.
+- Every relocation site is verified against the expected initializer
+  addresses of the 1.3.2 build before it is cleared, so patching a different
+  build fails fast with a clear error instead of silently doing nothing.
+
 ## 🛠 Files
 
 ```
@@ -578,6 +601,7 @@ patches/src/main/kotlin/app/ghostknow/patches/
   atvtools/UnlockProPatch.kt              seeds the billing purchase list with a synthetic purchase
   atvtools/DisableAdsPatch.kt             no-ops the interstitial, forces the native-ad probe to false
   atvtools/RemoveDataCollectionPatch.kt   switches off Firebase collection via manifest meta-data
+  atvtools/FixStartupCrashPatch.kt        clears the liba init relocations so re-signed builds survive
 ```
 
 ## 📄 License
