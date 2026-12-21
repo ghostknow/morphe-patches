@@ -204,7 +204,8 @@ private fun verifyLibaInitDisabled(bytes: ByteArray) {
     }
     check(initAddr >= 0 && initSize == 13 * 8L) { "unexpected .init_array" }
     var inRange = 0
-    var relativeInRange = 0
+    var cleared = 0
+    var other = 0
     for ((relaOffset, relaSize) in relaSections) {
         var entry = relaOffset
         val end = relaOffset + relaSize - 24
@@ -215,13 +216,18 @@ private fun verifyLibaInitDisabled(bytes: ByteArray) {
             if (roff >= initAddr && roff < initAddr + initSize) {
                 inRange++
                 check(radd == 0L) { "init_array slot $roff still has addend 0x${radd.toString(16)}" }
-                if ((rinfo and 0xFFFFFFFFL) == 1027L) relativeInRange++
+                when (rinfo and 0xFFFFFFFFL) {
+                    0L -> cleared++
+                    1027L -> error("init_array slot $roff is still a relative relocation")
+                    else -> other++
+                }
             }
             entry += 24
         }
     }
-    check(inRange == 13 && relativeInRange == 12) {
-        "expected 13 init_array relocations (12 relative), found $inRange/$relativeInRange"
+    check(inRange == 13 && cleared == 12 && other == 1) {
+        "expected 13 init_array relocations (12 cleared, 1 untouched), " +
+            "found $inRange/$cleared/$other"
     }
 }
 

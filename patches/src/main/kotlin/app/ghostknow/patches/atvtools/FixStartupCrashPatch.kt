@@ -34,12 +34,13 @@ private val EXPECTED_INIT_ADDENDS = setOf(
  * `System.loadLibrary` is still running, so no Java-level handler can catch
  * it; the app dies at startup or on the first ADB use.
  *
- * The patch zeroes the addends of those relocations inside the stored
- * library, so the linker leaves `.init_array` empty and the initializers
- * never run. The library's JNI entry points (`Java_k0_a_nativeActions`) are
- * ordinary exported symbols and keep working, which is all the app needs;
- * the state the skipped initializers would have prepared is set up lazily by
- * the first call instead.
+ * The patch clears the relocation type and addend of those relocations
+ * inside the stored library, so the `.init_array` slots stay NULL and the
+ * linker skips them instead of calling the library base (whose ELF header
+ * would execute as code). The library's JNI entry points
+ * (`Java_k0_a_nativeActions`) are ordinary exported symbols and keep
+ * working, which is all the app needs; the state the skipped initializers
+ * would have prepared is set up lazily by the first call instead.
  *
  * Every relocation site is verified against the expected initializer
  * addresses of the 1.3.2 build before it is cleared, so patching a different
@@ -122,6 +123,10 @@ private fun disableLibaStaticInit() {
                             "this patch supports atvTools 1.3.2 (versionCode 49).",
                     )
                 }
+                // Clear the relocation type as well as its addend: the slot
+                // stays NULL and the linker skips it instead of calling the
+                // library base (whose ELF header would execute as code).
+                for (byte in 0 until 8) bytes[(entry + 8 + byte).toInt()] = 0
                 for (byte in 0 until 8) bytes[(entry + 16 + byte).toInt()] = 0
                 zeroed++
             }
